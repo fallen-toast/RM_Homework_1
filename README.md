@@ -1,27 +1,12 @@
-(1)LED_BLINK_1_1对应必做作业1
-  1.STM32CubeMX里面：
-    像培训那样设置
-    将PA5引脚设置成output
-  2.Keil里面：
-    while(1){}实现死循环
-    然后用HAL_GPIO_TogglePin实现这个引脚电平的反转，让它在循环里面1和0不断互换，让LED闪烁
-    HAL_Delay实现延时
-(2)LED_BLINK_1_2对应必做作业2
-  1.STM32CubeMX里面：
-    同上
-    将timer选TIM2,clock source选internal clock,这样计时器就选好了
-    把prescaler改成7199,counter period改成2499
-    把nvic setting 选上TIM2
-  2.Keil里面：
-    开启TIM2:HAL_TIM_BASE_Start_IT(&htim2)
-    填上HAL_TIM-PeriodElapseCallBack,指定TIM2,然后用位反转函数将PA5的电平反转
-(3)LED_EXTI_1_3对应必做作业3
-  1.STM32CubeMX里面： 
-    把PA0引脚设置成extio,high,pull-up
-    把PA5引脚设置成output
-  2.Keil里面：
-    按下按钮，电平变化，触发中断，把PA0引脚编号传进去，用uint16_t类型
-    用static保留上一次按下的时刻，用uint32_t类型，然后在用HAL_Gettick()返回这一次按下去的时刻
-    判断相差有没有大于20ms，如果有，反转PA5的电平
-    把这次的时刻记录成上一个时刻，用来和下一次对比
-    
+(1)homework_4_1对应必做作业1
+  keil:
+    temperture函数：
+      HAL_I2C_Mem_Read如果是HAL_OK,如果是，返回：第一行把高字节移到高位，低字节拼到低位，第二行右移5位扔掉无效位，再乘0.125得到摄氏度
+      如果不是就打印Noooo,返回-114.514
+    HAL_I2C_IsDeviceReady判断0x48到0x4F有没有调试好，如果不是就打印404 Not Found，如果是就打印Oh yeah,got 0x%02X
+    最后打印finish表示结束
+    while(1)里面：
+      把读到的温度给t
+      如果t<-100，也就是返回的如果是-114.514就打印failed
+      如果不是就打印temp=（读到的温度）
+      延时500ms
