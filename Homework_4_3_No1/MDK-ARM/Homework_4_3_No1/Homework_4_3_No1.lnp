@@ -1,0 +1,26 @@
+--cpu Cortex-M3
+"homework_4_3_no1\startup_stm32f103xb.o"
+"homework_4_3_no1\main.o"
+"homework_4_3_no1\gpio.o"
+"homework_4_3_no1\can.o"
+"homework_4_3_no1\usart.o"
+"homework_4_3_no1\stm32f1xx_it.o"
+"homework_4_3_no1\stm32f1xx_hal_msp.o"
+"homework_4_3_no1\stm32f1xx_hal_gpio_ex.o"
+"homework_4_3_no1\stm32f1xx_hal_can.o"
+"homework_4_3_no1\stm32f1xx_hal.o"
+"homework_4_3_no1\stm32f1xx_hal_rcc.o"
+"homework_4_3_no1\stm32f1xx_hal_rcc_ex.o"
+"homework_4_3_no1\stm32f1xx_hal_gpio.o"
+"homework_4_3_no1\stm32f1xx_hal_dma.o"
+"homework_4_3_no1\stm32f1xx_hal_cortex.o"
+"homework_4_3_no1\stm32f1xx_hal_pwr.o"
+"homework_4_3_no1\stm32f1xx_hal_flash.o"
+"homework_4_3_no1\stm32f1xx_hal_flash_ex.o"
+"homework_4_3_no1\stm32f1xx_hal_exti.o"
+"homework_4_3_no1\stm32f1xx_hal_uart.o"
+"homework_4_3_no1\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "Homework_4_3_No1\Homework_4_3_No1.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "Homework_4_3_No1.map" -o Homework_4_3_No1\Homework_4_3_No1.axf
